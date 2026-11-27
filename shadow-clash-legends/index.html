@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Shadow Clash Legends</title>
+<style>
+:root{--gold:#e8c77a;--ink:#160d0b;--paper:#d6b47e;--red:#d65a35}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100907;color:#f5e7c5;font-family:Georgia,serif;touch-action:none}
+#app{height:100dvh;width:100vw;position:relative;background:radial-gradient(ellipse at 50% 30%,#68412a,#21120e 70%);overflow:hidden}
+header{height:48px;display:flex;align-items:center;justify-content:space-around;background:#180c09;border-bottom:2px solid #9b6a35;font:bold 14px Georgia;letter-spacing:1px}
+header span{color:var(--gold)}#screen{height:calc(100% - 48px);position:relative;display:flex;align-items:center;justify-content:center;padding:12px}
+.panel{width:min(940px,96vw);max-height:100%;overflow:auto;background:linear-gradient(135deg,#d9bd8d,#a77c4e);color:#27160e;border:8px ridge #4b2b19;box-shadow:0 12px 35px #000b;padding:clamp(12px,3vw,28px);text-align:center}
+h1{font-size:clamp(27px,5vw,52px);margin:5px;color:#30180e;text-shadow:1px 2px #f5d9a4}h2{margin:8px 0;font-size:clamp(19px,3vw,28px)}p{margin:7px}
+button{font: bold 16px Georgia;color:#28160d;background:linear-gradient(#f3d99e,#b98a50);border:3px ridge #603b20;border-radius:7px;padding:10px 16px;margin:5px;cursor:pointer;min-width:100px}
+button:active{transform:translateY(2px);filter:brightness(.9)}button:disabled{opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.tile{background:#b58b5d;border:3px solid #5a371f;padding:10px;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.tile.selected{outline:4px solid #f6e3a5;background:#e2c48f}.tile small{font-size:12px}
+.symbol{font-size:30px}.muted{opacity:.65;font-size:13px}.row{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+#arena{position:absolute;inset:0;background:linear-gradient(#261b27 0%,#75513d 55%,#29150f 56%,#160c09 100%);overflow:hidden}
+#arena:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 75px,#d4a35c22 76px 80px),linear-gradient(120deg,transparent 30%,#ffe2a018 50%,transparent 70%)}
+#moon{position:absolute;width:90px;height:90px;border-radius:50%;background:#f1d9a0;right:12%;top:9%;box-shadow:0 0 45px #f5d89a77}
+#ground{position:absolute;bottom:16%;height:12px;width:100%;background:#3d2419;border-top:4px solid #c39355;box-shadow:0 10px 0 #140a08}
+#fightCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:12px;font:bold 14px Georgia;text-shadow:1px 2px #000}
+.health{width:min(34vw,280px);height:15px;background:#2b100c;border:2px solid #d5b779;margin-top:5px}.fill{height:100%;background:linear-gradient(90deg,#c83225,#f5a64e);width:100%}
+#controls{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 14px}
+.pad,.actions{display:flex;gap:8px;align-items:end}.ctrl{min-width:54px;height:54px;border-radius:50%;background:#321b16dd;color:#ffe4a5;border:2px solid #d7b16e;font-size:20px;touch-action:none}.actions .ctrl{min-width:62px;height:62px}
+#notice{position:absolute;top:48%;left:0;right:0;text-align:center;font:bold 30px Georgia;color:#ffe5a7;text-shadow:2px 3px #170805;pointer-events:none}
+@media(max-height:520px){header{height:38px}#screen{height:calc(100% - 38px)}.panel{padding:8px}.tile{min-height:60px;padding:5px}.ctrl{height:45px;min-width:45px}.actions .ctrl{height:50px;min-width:50px}}
+</style></head>
+<body><div id="app">
+<header><span>✦ SHADOW CLASH LEGENDS</span><span id="coins">● 100</span><span id="gems">◆ 5</span></header>
+<main id="screen"></main></div>
+<script>
+const $=s=>document.querySelector(s);let coins=100,gems=5,arena=0,fighter=0,weapon=0,settings={difficulty:'Normal',effects:true,music:true},screen='home';
+const arenas=['Ancient Dojo','Moonlit Temple','Silent Forest','Samurai Castle','Dragon Valley','Frozen Peaks','Desert Ruins','Shadow City','Volcanic Land','Bamboo Sanctuary','Crimson Bridge','Forgotten Shrine','Stormy Harbor','Jade Courtyard','Obsidian Gate','Cloud Monastery','Golden Pavilion','Whispering Caves','Sunken Palace','Eclipse Arena'];
+const fighters=[
+['Raven','swift wanderer','#1a1a24','🌑'],['Ember','flame guardian','#55251d','🔥'],['Lotus','temple keeper','#282b36','🌸'],['Viper','quick shadow','#18342c','🐍'],['Onyx','stone champion','#303039','◆'],
+['Kitsune','mystic trickster','#4a293c','🦊'],['Tempest','storm dancer','#25384a','⚡'],['Warden','iron sentinel','#38352f','🛡️'],['Mira','moon seeker','#303044','☾'],['Ashen','desert scout','#51402c','☀️'],
+['Frost','ice guardian','#30404a','❄️'],['Cinder','forge master','#493027','♨️'],['Echo','silent traveler','#25252d','〰️'],['Jade','forest protector','#294437','✿'],['Drift','sky wanderer','#39445a','➶'],
+['Phantom','night champion','#25202f','👁'],['Sol','dawn fighter','#594329','✧'],['Rook','steadfast defender','#383b40','♜'],['Nyx','eclipse mage','#29213c','☽'],['Kairo','desert champion','#57412d','✦'],
+['Astra','star guardian','#34314b','★'],['Boulder','mountain hero','#4a4036','⬟'],['Sable','dusk duelist','#382a2d','◈'],['Zephyr','wind runner','#31434a','༄'],['Monarch','arena legend','#4b3025','♛']];
+const weapons=[['Training Staff','Balanced starter','🪵',0],['Twin Tonfas','Quick combo style','⚔️',30],['Moon Trident','Long reach style','🔱',45],['Meteor Blades','Twin blade style','✦',55],['Iron Nunchaku','Fast chained style','⛓️',65],['Silver Spear','Reach specialist','➶',80],['Northern Hammer','Heavy impact style','🔨',95],['Jade Katars','Twin guard style','⚔',110],['Storm Sabre','Swift edge style','🗡️',130],['Dragon Staff','Mystic staff style','☯',150]];
+function sync(){ $('#coins').textContent='● '+coins;$('#gems').textContent='◆ '+gems}
+function panel(title,body){$('#screen').innerHTML=`<section class="panel"><h1>${title}</h1>${body}</section>`}
+function home(){screen='home';panel('SHADOW CLASH LEGENDS',`<p>Enter the arenas. Choose your champion. Master the art of timing.</p><div style="font-size:60px;margin:12px">⚔️　🌙　⚔️</div><div class="row"><button onclick="chooseArena()">PLAY</button><button onclick="shop()">WEAPON SHOP</button><button onclick="showSettings()">SETTINGS</button></div><p class="muted">An original shadow-fantasy fighting game</p>`)}
+function chooseArena(){screen='arena';panel('CHOOSE ARENA',`<p>20 arenas to explore</p><div class="grid">${arenas.map((a,i)=>`<div class="tile ${i===arena?'selected':''}" onclick="arena=${i};chooseArena()"><span class="symbol">${['🏯','🌙','🌲','⛩️','🐉','❄️','🏜️','🌆','🌋','🎋'][i%10]}</span><b>${a}</b><small>Stage ${i+1}</small></div>`).join('')}</div><button onclick="chooseFighter()">CONTINUE</button><button onclick="home()">BACK</button>`)}
+function chooseFighter(){screen='fighter';panel('CHOOSE FIGHTER',`<p>25 original champions</p><div class="grid">${fighters.map((f,i)=>`<div class="tile ${i===fighter?'selected':''}" onclick="fighter=${i};chooseFighter()"><span class="symbol">${f[3]}</span><b>${f[0]}</b><small>${f[1]}</small></div>`).join('')}</div><button onclick="chooseWeapon()">CONTINUE</button><button onclick="chooseArena()">BACK</button>`)}
+function chooseWeapon(){screen='weapon';panel('CHOOSE WEAPON',`<p>Choose a fantasy fighting style</p><div class="grid">${weapons.map((w,i)=>`<div class="tile ${i===weapon?'selected':''}" onclick="weapon=${i};chooseWeapon()"><span class="symbol">${w[2]}</span><b>${w[0]}</b><small>${w[1]}</small><small>${w[3]?'Unlock: '+w[3]+' coins':'FREE'}</small></div>`).join('')}</div><button onclick="if(weapons[weapon][3]&&coins<weapons[weapon][3]){alert('Not enough coins. Choose another style.')}else{coins-=weapons[weapon][3];sync();showSettings()}">EQUIP & CONTINUE</button><button onclick="chooseFighter()">BACK</button>`)}
+function shop(){screen='shop';panel('WEAPON SHOP',`<p>Collect coins by completing matches and unlock new styles.</p><div class="grid">${weapons.map((w,i)=>`<div class="tile"><span class="symbol">${w[2]}</span><b>${w[0]}</b><small>${w[1]}</small><small>${w[3]?'Price: '+w[3]+' coins':'Owned'}</small><button onclick="if(!${w[3]}){weapon=${i};alert('Starter style equipped')}else if(coins>=${w[3]}){coins-=${w[3]};weapon=${i};sync();alert('${w[0]} unlocked!')}else alert('Play a match to earn more coins')">${w[3]?'UNLOCK':'EQUIP'}</button></div>`).join('')}</div><button onclick="home()">BACK</button>`)}
+function showSettings(){screen='settings';panel('FIGHT SETTINGS',`<p>Difficulty</p><div class="row">${['Easy','Normal','Hard'].map(x=>`<button onclick="settings.difficulty='${x}';showSettings()">${settings.difficulty===x?'✓ ':''}${x}</button>`).join('')}</div><p>Visual effects: <button onclick="settings.effects=!settings.effects;showSettings()">${settings.effects?'ON':'OFF'}</button>　Sound: <button onclick="settings.music=!settings.music;showSettings()">${settings.music?'ON':'OFF'}</button></p><button onclick="startFight()">START FIGHT</button><button onclick="chooseWeapon()">BACK</button>`)}
+let ctx,canvas,W,H,player,enemy,keys={},matchTimer=60,raf,ended=false,noticeTimer=0;
+function startFight(){screen='fight';$('#screen').innerHTML=`<div id="arena"><div id="moon"></div><canvas id="fightCanvas"></canvas><div class="hud"><div>YOU<div class="health"><div class="fill" id="hp1"></div></div></div><div style="text-align:right">RIVAL<div class="health"><div class="fill" id="hp2"></div></div></div></div><div id="notice">READY?</div><div id="controls"><div class="pad"><button class="ctrl" data-key="ArrowLeft">◀</button><button class="ctrl" data-key="ArrowRight">▶</button><button class="ctrl" data-key="ArrowUp">▲</button></div><div class="actions"><button class="ctrl" data-key="j">HIT</button><button class="ctrl" data-key="k">KICK</button><button class="ctrl" data-key="l">POWER</button></div></div><div id="ground"></div></div>`;canvas=$('#fightCanvas');ctx=canvas.getContext('2d');resize();window.onresize=resize;player={x:W*.28,y:H*.72,hp:100,attack:0,flash:0,jump:0};enemy={x:W*.72,y:H*.72,hp:100,attack:0,flash:0,jump:0};matchTimer=60;ended=false;keys={};$('#notice').textContent='FIGHT!';setTimeout(()=>{if($('#notice'))$('#notice').textContent=''},1000);document.querySelectorAll('.ctrl').forEach(b=>{let k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});window.onkeydown=e=>{keys[e.key]=true;keys[e.key.toLowerCase()]=true};window.onkeyup=e=>{keys[e.key]=false;keys[e.key.toLowerCase()]=false};last=performance.now();loop(last)}
+function resize(){if(!canvas)return;W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*devicePixelRatio;canvas.height=H*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+let last=0;
+function drawFighter(f,x,y,color,flip,attack,jump,flash){ctx.save();ctx.translate(x,y-jump);ctx.scale(flip?-1:1,1);ctx.lineCap='round';ctx.lineJoin='round';let c=flash>0?'#fff':color;ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=9;ctx.beginPath();ctx.arc(0,-72,15,0,Math.PI*2);ctx.fill();ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(0,-55);ctx.lineTo(0,-12);ctx.moveTo(0,-45);ctx.lineTo(-22,-25);ctx.moveTo(0,-44);ctx.lineTo(attack>0?42:20,-35);ctx.moveTo(0,-12);ctx.lineTo(-17,20);ctx.moveTo(0,-12);ctx.lineTo(18,20);ctx.stroke();ctx.globalAlpha=.45;ctx.beginPath();ctx.moveTo(-8,-48);ctx.quadraticCurveTo(-35,-30,-25,4);ctx.lineTo(12,0);ctx.stroke();ctx.globalAlpha=1;if(attack>0){ctx.strokeStyle='#f6d07b';ctx.lineWidth=4;ctx.beginPath();ctx.arc(22,-42,30,-.8,.65);ctx.stroke()}ctx.restore()}
+function loop(now){if(ended||screen!=='fight')return;let dt=Math.min((now-last)/1000,.04);last=now;matchTimer-=dt;
+if(keys.ArrowLeft)player.x-=190*dt;if(keys.ArrowRight)player.x+=190*dt;if(keys.ArrowUp&&player.jump===0)player.jump=90;if(player.jump>0)player.jump=Math.max(0,player.jump-220*dt);
+for(let k of ['j','k','l'])if(keys[k]&&player.attack<=0){player.attack=k==='l'?0.7:.35;if(Math.abs(player.x-enemy.x)<125&&Math.abs(player.y-enemy.y)<100){enemy.hp=Math.max(0,enemy.hp-(k==='l'?18:k==='k'?12:9));enemy.flash=.15}}
+if(enemy.attack<=0&&Math.abs(player.x-enemy.x)<135&&Math.random()<dt*.9){enemy.attack=.35;player.hp=Math.max(0,player.hp-(settings.difficulty==='Easy'?5:settings.difficulty==='Hard'?12:8))}
+enemy.x+=Math.sign(player.x-enemy.x)*Math.min(Math.abs(player.x-enemy.x)-75,65*dt);enemy.x=Math.max(W*.53,Math.min(W*.9,enemy.x));player.x=Math.max(W*.08,Math.min(W*.47,player.x));
+[player,enemy].forEach(p=>{p.attack=Math.max(0,p.attack-dt);p.flash=Math.max(0,p.flash-dt)});
+ctx.clearRect(0,0,W,H);for(let i=0;i<7;i++){ctx.fillStyle='#e3bb7a18';ctx.fillRect(i*W/7,H*.1,2,H*.5)}drawFighter(fighters[fighter],player.x,player.y,fighters[fighter][2],false,player.attack,player.jump,player.flash);drawFighter(['Rival','Arena challenger','#17131a','◈'],enemy.x,enemy.y,'#16131b',true,enemy.attack,enemy.jump,enemy.flash);
+$('#hp1').style.width=player.hp+'%';$('#hp2').style.width=enemy.hp+'%';
+if(player.hp<=0||enemy.hp<=0||matchTimer<=0){finishFight(enemy.hp<player.hp||player.hp>enemy.hp);return}
+raf=requestAnimationFrame(loop)}
+function finishFight(win){ended=true;cancelAnimationFrame(raf);let reward=win?35:10;coins+=reward;sync();let n=$('#notice');n.textContent=win?'VICTORY! +'+reward+' COINS':'MATCH OVER +'+reward+' COINS';let controls=$('#controls');controls.innerHTML=`<div class="row"><button onclick="home()">MAIN MENU</button><button onclick="startFight()">REMATCH</button></div>`;window.onkeydown=null}
+home();sync();
+</script></body></html>
