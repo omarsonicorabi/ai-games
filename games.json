@@ -76,5 +76,11 @@
     "title": "Skyline Velocity X",
     "description": "Play Skyline Velocity X, the 3D racing game.",
     "path": "https://claude.ai/artifact/Qk7pzuaPSocGFqmef9a1qm"
+  },
+  {
+    "slug": "shadow-ninja-arena",
+    "title": "Shadow Ninja Arena",
+    "description": "Fight Dark Ronin in a shadow-style arena with movement, jumping, blocking, sword hits and special attacks.",
+    "path": "games/shadow-ninja-arena/"
   }
 ]
