@@ -46,5 +46,11 @@
     "title": "Open Ultimate Learning Academy",
     "description": "Explore a growing global course library with in-app lessons, explanations, examples, quizzes and learning paths across many subjects.",
     "path": "ultimate-learning-academy/"
+  },
+  {
+    "slug": "pocket-ai",
+    "title": "Pocket AI",
+    "description": "Chat with a cute pocket-themed learning helper. Try English, maths, science, voice input and spoken replies.",
+    "path": "games/pocket-ai/"
   }
 ]
