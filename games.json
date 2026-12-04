@@ -82,5 +82,11 @@
     "title": "Shadow Ninja Arena",
     "description": "Fight Dark Ronin in a shadow-style arena with movement, jumping, blocking, sword hits and special attacks.",
     "path": "games/shadow-ninja-arena/"
+  },
+  {
+    "slug": "neon-snake-arena",
+    "title": "Neon Snake Arena",
+    "description": "Grow a colorful neon snake, collect glowing orbs, boost, and outlast rival snakes.",
+    "path": "games/neon-snake-arena/"
   }
 ]
