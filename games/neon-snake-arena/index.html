@@ -21,18 +21,25 @@ for(let bi=bots.length-1;bi>=0;bi--){
  if(bot.x<25||bot.x>W-25)bot.a=Math.PI-bot.a;if(bot.y<25||bot.y>H-25)bot.a=-bot.a;
  bot.trail.unshift({x:bot.x,y:bot.y});if(bot.growth>0)bot.growth--;else if(bot.trail.length>bot.len)bot.trail.pop();for(let oi=orbs.length-1;oi>=0;oi--){let orb=orbs[oi];if(Math.hypot(bot.x-orb.x,bot.y-orb.y)<13){orbs.splice(oi,1);bot.len+=12;bot.growth+=12;orbs.push({x:rand(20,W-20),y:rand(20,H-20),r:rand(3,6),h:rand(160,310)})}}
  let eaten=false;
+ let collision=false;
+ // Check both directions: player head into rival body, or rival head into player body.
  for(let si=0;si<bot.trail.length;si++){
-  if(Math.hypot(next.x-bot.trail[si].x,next.y-bot.trail[si].y)<13){
-   if(snake.length>bot.trail.length){
-    score+=5;growth+=bot.trail.length;bots.splice(bi,1);eaten=true;
-    for(let k=0;k<12;k++)orbs.push({x:bot.x+rand(-24,24),y:bot.y+rand(-24,24),r:rand(4,7),h:bot.h});
-    document.querySelector('#score').textContent='Score: '+score;
-   }else if(bot.trail.length>snake.length){
-    bot.len+=snake.length;bot.growth+=snake.length;endRound('A bigger rival ate you!');
-   }else{
-    endRound('Same-size collision!');
-   }
-   break;
+  if(Math.hypot(next.x-bot.trail[si].x,next.y-bot.trail[si].y)<13){collision=true;break;}
+ }
+ if(!collision){
+  for(let si=5;si<snake.length;si++){
+   if(Math.hypot(bot.x-snake[si].x,bot.y-snake[si].y)<13){collision=true;break;}
+  }
+ }
+ if(collision){
+  if(snake.length>bot.len){
+   score+=5;growth+=bot.trail.length;bots.splice(bi,1);eaten=true;
+   for(let k=0;k<12;k++)orbs.push({x:bot.x+rand(-24,24),y:bot.y+rand(-24,24),r:rand(4,7),h:bot.h});
+   document.querySelector('#score').textContent='Score: '+score;
+  }else if(bot.len>snake.length){
+   endRound('A bigger rival ate you!');
+  }else{
+   endRound('Same-size collision!');
   }
  }
  if(!eaten && alive)drawSnake(bot.trail,bot.h,7);
