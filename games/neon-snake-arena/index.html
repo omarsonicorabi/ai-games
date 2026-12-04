@@ -7,19 +7,19 @@
 const c=document.querySelector('canvas'),ctx=c.getContext('2d');let W,H,alive=false,score=0,boost=false,joyActive=false,joyX=0,joyY=0,growth=0,target={x:0,y:0},snake=[],orbs=[],bots=[];
 function resize(){W=c.width=innerWidth;H=c.height=innerHeight}addEventListener('resize',resize);resize();
 const rand=(a,b)=>a+Math.random()*(b-a);
-function reset(){score=0;growth=0;snake=[];for(let i=0;i<28;i++)snake.push({x:W/2-i*8,y:H/2});target={x:W/2+100,y:H/2};orbs=Array.from({length:90},()=>({x:rand(20,W-20),y:rand(20,H-20),r:rand(3,6),h:rand(160,310)}));bots=Array.from({length:7},()=>({x:rand(50,W-50),y:rand(50,H-50),a:rand(0,6.28),h:rand(0,360),len:rand(16,35),trail:[]}));alive=true;document.querySelector('#start').style.display='none';document.querySelector('#score').textContent='Score: 0'}
+function reset(){score=0;growth=0;snake=[];for(let i=0;i<28;i++)snake.push({x:W/2-i*8,y:H/2});target={x:W/2+100,y:H/2};orbs=Array.from({length:90},()=>({x:rand(20,W-20),y:rand(20,H-20),r:rand(3,6),h:rand(160,310)}));bots=Array.from({length:7},()=>({x:rand(50,W-50),y:rand(50,H-50),a:rand(0,6.28),h:rand(0,360),len:rand(16,35),growth:0,trail:[]}));alive=true;document.querySelector('#start').style.display='none';document.querySelector('#score').textContent='Score: 0'}
 function pointer(e){target={x:e.clientX,y:e.clientY}}c.addEventListener('pointermove',pointer);c.addEventListener('pointerdown',pointer);document.querySelector('#play').onclick=reset;const b=document.querySelector('#boost');b.onpointerdown=()=>boost=true;b.onpointerup=b.onpointerleave=b.onpointercancel=()=>boost=false;const pad=document.querySelector('#joystick'),stick=document.querySelector('#stick');function moveStick(e){const r=pad.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=39,d=Math.hypot(dx,dy)||1,k=Math.min(1,max/d);joyX=dx/d*k;joyY=dy/d*k;stick.style.transform='translate('+joyX*39+'px,'+joyY*39+'px)'}pad.addEventListener('pointerdown',e=>{joyActive=true;pad.setPointerCapture(e.pointerId);moveStick(e)});pad.addEventListener('pointermove',e=>{if(joyActive)moveStick(e)});function releaseStick(){joyActive=false;joyX=joyY=0;stick.style.transform='translate(0,0)'}pad.addEventListener('pointerup',releaseStick);pad.addEventListener('pointercancel',releaseStick);
 function drawSnake(points,hue,r=9){points.forEach((p,i)=>{ctx.beginPath();ctx.fillStyle='hsl('+((hue+i*3)%360)+',95%,'+(55-i/points.length*12)+'%)';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=12;ctx.arc(p.x,p.y,r*(1-i/points.length*.45),0,Math.PI*2);ctx.fill()});ctx.shadowBlur=0;if(points.length){let p=points[0];ctx.fillStyle='white';ctx.beginPath();ctx.arc(p.x-3,p.y-3,3,0,7);ctx.arc(p.x+4,p.y-3,3,0,7);ctx.fill();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(p.x-3,p.y-3,1.4,0,7);ctx.arc(p.x+4,p.y-3,1.4,0,7);ctx.fill()}}
 function endRound(message='Round over!'){alive=false;document.querySelector('#start').style.display='grid';document.querySelector('#panel').innerHTML='<h1>'+message+'</h1><p>Your score: '+score+'</p><button id="play" onclick="location.reload()">PLAY AGAIN</button>'}
 function frame(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#080b19';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#18213d';for(let x=0;x<W;x+=42)for(let y=0;y<H;y+=42){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+42,y);ctx.lineTo(x+63,y+21);ctx.lineTo(x+42,y+42);ctx.lineTo(x,y+42);ctx.lineTo(x-21,y+21);ctx.closePath();ctx.stroke()}
 orbs.forEach(o=>{ctx.beginPath();ctx.fillStyle='hsl('+o.h+',100%,65%)';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=13;ctx.arc(o.x,o.y,o.r,0,7);ctx.fill()});ctx.shadowBlur=0;
 if(alive){let head=snake[0],ang=joyActive?Math.atan2(joyY,joyX):Math.atan2(target.y-head.y,target.x-head.x),speed=boost?4.3:2.5,next={x:head.x+Math.cos(ang)*speed,y:head.y+Math.sin(ang)*speed};snake.unshift(next);if(growth>0)growth--;else snake.pop();if(next.x<4||next.y<4||next.x>W-4||next.y>H-4)endRound();
-for(let i=orbs.length-1;i>=0;i--){let o=orbs[i];if(Math.hypot(next.x-o.x,next.y-o.y)<14){orbs.splice(i,1);score++;growth+=8;orbs.push({x:rand(20,W-20),y:rand(20,H-20),r:rand(3,6),h:rand(160,310)});document.querySelector('#score').textContent='Score: '+score}}
+for(let i=orbs.length-1;i>=0;i--){let o=orbs[i];if(Math.hypot(next.x-o.x,next.y-o.y)<14){orbs.splice(i,1);score++;growth+=2;orbs.push({x:rand(20,W-20),y:rand(20,H-20),r:rand(3,6),h:rand(160,310)});document.querySelector('#score').textContent='Score: '+score}}
 drawSnake(snake,275);
 for(let bi=bots.length-1;bi>=0;bi--){
  let bot=bots[bi];bot.a+=rand(-.035,.035);bot.x+=Math.cos(bot.a)*1.25;bot.y+=Math.sin(bot.a)*1.25;
  if(bot.x<25||bot.x>W-25)bot.a=Math.PI-bot.a;if(bot.y<25||bot.y>H-25)bot.a=-bot.a;
- bot.trail.unshift({x:bot.x,y:bot.y});if(bot.trail.length>bot.len)bot.trail.pop();for(let oi=orbs.length-1;oi>=0;oi--){let orb=orbs[oi];if(Math.hypot(bot.x-orb.x,bot.y-orb.y)<13){orbs.splice(oi,1);bot.len+=8;for(let grow=0;grow<8;grow++)bot.trail.push({x:bot.x-Math.cos(bot.a)*(grow+1)*5,y:bot.y-Math.sin(bot.a)*(grow+1)*5});orbs.push({x:rand(20,W-20),y:rand(20,H-20),r:rand(3,6),h:rand(160,310)})}}
+ bot.trail.unshift({x:bot.x,y:bot.y});if(bot.growth>0)bot.growth--;else if(bot.trail.length>bot.len)bot.trail.pop();for(let oi=orbs.length-1;oi>=0;oi--){let orb=orbs[oi];if(Math.hypot(bot.x-orb.x,bot.y-orb.y)<13){orbs.splice(oi,1);bot.len+=12;bot.growth+=12;orbs.push({x:rand(20,W-20),y:rand(20,H-20),r:rand(3,6),h:rand(160,310)})}}
  let eaten=false;
  for(let si=0;si<bot.trail.length;si++){
   if(Math.hypot(next.x-bot.trail[si].x,next.y-bot.trail[si].y)<13){
@@ -33,6 +33,6 @@ for(let bi=bots.length-1;bi>=0;bi--){
  }
  if(!eaten && alive)drawSnake(bot.trail,bot.h,7);
 }
-while(bots.length<7)bots.push({x:rand(50,W-50),y:rand(50,H-50),a:rand(0,6.28),h:rand(0,360),len:rand(16,35),trail:[]});}
+while(bots.length<7)bots.push({x:rand(50,W-50),y:rand(50,H-50),a:rand(0,6.28),h:rand(0,360),len:rand(16,35),growth:0,trail:[]});}
 requestAnimationFrame(frame)}frame();
 </script></body></html>
