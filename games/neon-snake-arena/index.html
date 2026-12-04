@@ -10,7 +10,7 @@ const rand=(a,b)=>a+Math.random()*(b-a);
 function reset(){score=0;growth=0;snake=[];for(let i=0;i<28;i++)snake.push({x:W/2-i*8,y:H/2});target={x:W/2+100,y:H/2};orbs=Array.from({length:90},()=>({x:rand(20,W-20),y:rand(20,H-20),r:rand(3,6),h:rand(160,310)}));bots=Array.from({length:7},()=>({x:rand(50,W-50),y:rand(50,H-50),a:rand(0,6.28),h:rand(0,360),len:rand(16,35),trail:[]}));alive=true;document.querySelector('#start').style.display='none';document.querySelector('#score').textContent='Score: 0'}
 function pointer(e){target={x:e.clientX,y:e.clientY}}c.addEventListener('pointermove',pointer);c.addEventListener('pointerdown',pointer);document.querySelector('#play').onclick=reset;const b=document.querySelector('#boost');b.onpointerdown=()=>boost=true;b.onpointerup=b.onpointerleave=b.onpointercancel=()=>boost=false;const m=document.querySelector('#magnet');m.onpointerdown=()=>magnet=true;m.onpointerup=m.onpointerleave=m.onpointercancel=()=>magnet=false;
 function drawSnake(points,hue,r=9){points.forEach((p,i)=>{ctx.beginPath();ctx.fillStyle='hsl('+((hue+i*3)%360)+',95%,'+(55-i/points.length*12)+'%)';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=12;ctx.arc(p.x,p.y,r*(1-i/points.length*.45),0,Math.PI*2);ctx.fill()});ctx.shadowBlur=0;if(points.length){let p=points[0];ctx.fillStyle='white';ctx.beginPath();ctx.arc(p.x-3,p.y-3,3,0,7);ctx.arc(p.x+4,p.y-3,3,0,7);ctx.fill();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(p.x-3,p.y-3,1.4,0,7);ctx.arc(p.x+4,p.y-3,1.4,0,7);ctx.fill()}}
-function endRound(){alive=false;document.querySelector('#start').style.display='grid';document.querySelector('#panel').innerHTML='<h1>Round over!</h1><p>Your score: '+score+'</p><button id="play" onclick="location.reload()">PLAY AGAIN</button>'}
+function endRound(message='Round over!'){alive=false;document.querySelector('#start').style.display='grid';document.querySelector('#panel').innerHTML='<h1>'+message+'</h1><p>Your score: '+score+'</p><button id="play" onclick="location.reload()">PLAY AGAIN</button>'}
 function frame(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#080b19';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#18213d';for(let x=0;x<W;x+=42)for(let y=0;y<H;y+=42){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+42,y);ctx.lineTo(x+63,y+21);ctx.lineTo(x+42,y+42);ctx.lineTo(x,y+42);ctx.lineTo(x-21,y+21);ctx.closePath();ctx.stroke()}
 orbs.forEach(o=>{ctx.beginPath();ctx.fillStyle='hsl('+o.h+',100%,65%)';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=13;ctx.arc(o.x,o.y,o.r,0,7);ctx.fill()});ctx.shadowBlur=0;
 if(alive){let head=snake[0],ang=Math.atan2(target.y-head.y,target.x-head.x),speed=boost?4.3:2.5,next={x:head.x+Math.cos(ang)*speed,y:head.y+Math.sin(ang)*speed};snake.unshift(next);if(growth>0)growth--;else snake.pop();if(next.x<4||next.y<4||next.x>W-4||next.y>H-4)endRound();
@@ -27,7 +27,7 @@ for(let bi=bots.length-1;bi>=0;bi--){
     score+=5;growth+=bot.len;bots.splice(bi,1);eaten=true;
     for(let k=0;k<12;k++)orbs.push({x:bot.x+rand(-24,24),y:bot.y+rand(-24,24),r:rand(4,7),h:bot.h});
     document.querySelector('#score').textContent='Score: '+score;
-   }else{endRound()}
+   }else{bot.len+=Math.max(5,Math.ceil(snake.length/3));endRound('A rival ate you and grew!')}
    break;
   }
  }
