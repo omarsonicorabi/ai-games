@@ -23,11 +23,15 @@ for(let bi=bots.length-1;bi>=0;bi--){
  let eaten=false;
  for(let si=0;si<bot.trail.length;si++){
   if(Math.hypot(next.x-bot.trail[si].x,next.y-bot.trail[si].y)<13){
-   if(snake.length>=bot.len+8){
-    score+=5;growth+=bot.len;bots.splice(bi,1);eaten=true;
+   if(snake.length>bot.trail.length){
+    score+=5;growth+=bot.trail.length;bots.splice(bi,1);eaten=true;
     for(let k=0;k<12;k++)orbs.push({x:bot.x+rand(-24,24),y:bot.y+rand(-24,24),r:rand(4,7),h:bot.h});
     document.querySelector('#score').textContent='Score: '+score;
-   }else{bot.len+=Math.max(5,Math.ceil(snake.length/3));endRound('A rival ate you and grew!')}
+   }else if(bot.trail.length>snake.length){
+    bot.len+=snake.length;bot.growth+=snake.length;endRound('A bigger rival ate you!');
+   }else{
+    endRound('Same-size collision!');
+   }
    break;
   }
  }
