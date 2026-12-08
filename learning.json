@@ -52,5 +52,11 @@
     "title": "Pocket AI",
     "description": "Chat with a cute pocket-themed learning helper. Try English, maths, science, voice input and spoken replies.",
     "path": "games/pocket-ai/"
+  },
+  {
+    "slug": "learning-quran-kids",
+    "title": "Learning Quran for Kids",
+    "description": "A colourful turtle-guided Quran app with all 114 surahs in Quran order, Arabic reading, Minshawi recitation, a winding lesson path and progress.",
+    "path": "games/learning-quran-kids/"
   }
 ]
