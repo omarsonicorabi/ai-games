@@ -2,6 +2,34 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1689e8"><title>Learning Quran</title>
 <style>
 :root{--blue:#1689e8;--green:#19a85b;--gold:#ffd34f;--ink:#24415f;--cream:#fff9e9}*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;color:var(--ink);background:linear-gradient(#bdeaff,#effaff 42%,#d9f4cb);min-height:100vh}button,select{font:inherit;cursor:pointer}header{background:linear-gradient(120deg,#1689e8,#16b9b0);color:white;padding:14px 16px;border-radius:0 0 26px 26px;box-shadow:0 5px 0 #c3eaff}header h1{margin:0;text-align:center;font-size:clamp(24px,5vw,36px);text-shadow:0 3px #075d9d}header .stats{text-align:center;font-weight:900;margin-top:5px}.wrap{max-width:900px;margin:14px auto;padding:0 12px 32px}.screen{display:none}.screen.active{display:block}.card{background:#fffdf4;border:3px solid #fff;box-shadow:0 5px 0 #c9e4f2,0 9px 20px #3679a51a;border-radius:24px;padding:17px;margin:12px 0}.hero{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;align-items:center}.kids{display:flex;justify-content:center;gap:4px;align-items:end}.kid{width:48%;max-width:170px;text-align:center}.kid svg{width:100%;max-height:180px}.kid b{display:block;color:#167ac4}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile,.big,.back,.answer,.lesson{border:0;border-radius:18px;padding:14px;font-weight:900;box-shadow:0 5px 0 #145f93;color:#fff;background:linear-gradient(#36a9f5,#0876ce)}.tile{min-height:78px;font-size:clamp(16px,3vw,22px)}.tile:nth-child(2){background:linear-gradient(#9d76f4,#6e45c8)}.tile:nth-child(3){background:linear-gradient(#ffc84b,#ec941c)}.tile:nth-child(4){background:linear-gradient(#ff8cba,#df4c91)}.tile:nth-child(5){background:linear-gradient(#2dc8d7,#0789a8)}.tile:nth-child(6){background:linear-gradient(#65c94a,#269d35)}.big{background:linear-gradient(#3dd15a,#169a39);width:100%;font-size:20px}.back{background:#0876ce;margin-bottom:10px;padding:9px 13px}.screen h2{color:#116bb0;margin:4px 0 12px}.path{display:flex;flex-direction:column;align-items:center;gap:11px;padding:8px;position:relative}.path:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:9px;background:#ffd34f;border:2px solid #fff1ad;border-radius:10px}.lesson{position:relative;width:min(78%,330px);background:linear-gradient(#48b9f6,#087acb);border:3px solid #fff;box-shadow:0 5px #075d9c}.lesson:nth-child(odd){transform:translateX(-25px)}.lesson:nth-child(even){transform:translateX(25px);background:linear-gradient(#73d54c,#229a3b);box-shadow:0 5px #14712a}.surahlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.surah{border:2px solid #ffe08a;border-radius:15px;background:#fff;padding:11px;text-align:left;color:#24415f;font-weight:800}.surah span{display:block;color:#16865a;font-size:19px;text-align:right}.ayah{font-family:serif;font-size:25px;line-height:2.1;text-align:right;background:white;border-radius:15px;padding:14px;margin:8px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{background:linear-gradient(#a17af4,#7048c9)}.notice{background:#e8f7ff;padding:12px;border-radius:14px}.reward{font-size:30px;color:#e5a500;text-align:center}.row{display:flex;justify-content:space-between;align-items:center;padding:13px;border-bottom:1px solid #e7edf3}.toggle{border:0;border-radius:30px;background:#28b85c;color:white;padding:6px 15px}.girl svg{max-height:170px}@media(max-width:600px){.hero{grid-template-columns:1fr}.kids{max-width:320px;margin:auto}.tiles{gap:8px}.tile{padding:12px 5px}.lesson{width:75%}}
+
+/* Reference-matched illustrated game interface */
+body{background:linear-gradient(#a8e4ff,#effaff 48%,#d8f3c9);font-family:system-ui,"Trebuchet MS",Arial;color:#263a5a}
+header{background:linear-gradient(110deg,#168ee5,#38b8ee);border:3px solid white;border-radius:0 0 25px 25px;box-shadow:0 6px 0 #a9ddf4}
+header h1{font-size:clamp(28px,5vw,40px);text-shadow:0 3px #075d9d}
+.wrap{max-width:1000px}.card{border:4px solid white;border-radius:28px;background:#fffdf5;box-shadow:0 7px 0 #b9def2,0 14px 28px #28658a18}
+.hero{background:linear-gradient(#52c4f8,#bceaff 48%,#dff8cc);min-height:540px;position:relative;overflow:hidden}
+.hero:after{content:"🏰　🌳　🌸　🕌";display:block;position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:38px;opacity:.95}
+.hero h2{font-size:clamp(32px,6vw,54px);color:#fff;text-shadow:0 4px #086bb2,0 7px 14px #07517d}
+.kids{gap:18px}.kid{width:46%;max-width:180px}.kid svg{max-height:190px;filter:drop-shadow(0 7px 3px #397f9a55)}
+button{transition:transform .12s,filter .12s}button:active{transform:translateY(3px);filter:brightness(.96)}
+.big,.tile,.lesson,.answer,.back,.toggle{border:3px solid white;border-radius:20px}
+.big{background:linear-gradient(#75df39,#22a51b);box-shadow:0 6px #167b19;font-size:23px}
+.tile{min-height:112px;box-shadow:0 6px #145f93;font-size:clamp(17px,3vw,22px)}
+.tile:nth-child(1){background:linear-gradient(#aa86ff,#7048cf);box-shadow:0 6px #5432a0}
+.tile:nth-child(2){background:linear-gradient(#85df43,#31a51f);box-shadow:0 6px #207c1b}
+.tile:nth-child(3){background:linear-gradient(#ffca4e,#ed9017);box-shadow:0 6px #b76b0c}
+.tile:nth-child(4){background:linear-gradient(#ff9ac9,#e94e98);box-shadow:0 6px #ad3373}
+.path{background:linear-gradient(#a6e5ff,#e3f9ff 50%,#a4e17e);border-radius:24px;padding:18px;gap:14px}
+.lesson{width:min(72%,310px);background:linear-gradient(#73dc3c,#229b2e);box-shadow:0 6px #167526;padding:15px;font-size:18px}
+.lesson:nth-child(odd){transform:translateX(-48px)}.lesson:nth-child(even){transform:translateX(48px);background:linear-gradient(#42b6f6,#0877cb);box-shadow:0 6px #075a9b}
+.ayah{background:#fff8e8;border:3px solid #f4d58e;border-radius:20px;font-size:29px;line-height:2.15;padding:18px}
+.answer{background:linear-gradient(#fff,#eaf3ff);box-shadow:0 5px #c5d8e7;color:#273c5b;font-weight:900}
+.reward{font-size:42px;color:#efb300;text-shadow:0 2px #c98a00}
+.row{background:#fff4d9;border:2px solid #f3d38b;border-radius:16px;margin:9px 0}
+.back{background:linear-gradient(#42b8ff,#0876ce);box-shadow:0 4px #075c9c}
+.toggle{background:#2fba53;padding:7px 17px}
+@media(max-width:600px){.hero{min-height:470px}.tile{min-height:100px}.lesson{width:72%}.lesson:nth-child(odd){transform:translateX(-35px)}.lesson:nth-child(even){transform:translateX(35px)}}
 </style></head><body>
 <header><h1>🌙 Learning Quran</h1><div class="stats">⭐ <b id="stars">25</b> stars · <span id="progress">0</span> lessons completed</div></header>
 <main class="wrap">
