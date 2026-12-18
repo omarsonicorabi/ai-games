@@ -60,12 +60,6 @@
     "path": "games/brick-builder/"
   },
   {
-    "slug": "dolphin-adventure",
-    "title": "Dolphin Adventure",
-    "description": "Swim through a bright ocean, collect shining pearls, and explore with simple touch controls.",
-    "path": "games/dolphin-adventure/"
-  },
-  {
     "slug": "color-clash-3d",
     "title": "Color Clash 3D",
     "description": "Join the blue team in a colorful 3D territory race, paint the arena floor, and capture towers against red and yellow computer teams.",
