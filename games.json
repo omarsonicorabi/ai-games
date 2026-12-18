@@ -76,11 +76,5 @@
     "title": "Neon Snake Arena",
     "description": "Grow a colorful neon snake, collect glowing orbs, boost, and outlast rival snakes.",
     "path": "games/neon-snake-arena/"
-  },
-  {
-    "slug": "bowling-stars",
-    "title": "Bowling Stars",
-    "description": "Aim, choose your power, and knock down pins in a full 10-frame bowling game.",
-    "path": "games/bowling-stars/"
   }
 ]
