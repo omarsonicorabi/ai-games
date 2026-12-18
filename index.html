@@ -3,65 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1224">
+<meta name="theme-color" content="#fff8e8">
 <link rel="icon" type="image/svg+xml" href="./logo.svg">
 <link rel="manifest" href="./site.webmanifest">
 <title>Play and Learn</title>
 <style>
-:root{color-scheme:dark;--bg:#080f20;--panel:#14213b;--line:#2b4166;--text:#f4f7ff;--muted:#a9b8d3;--blue:#64d8ff;--gold:#ffd166}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1b3158 0,#080f20 60%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:24px 18px 25px;text-align:center}.eyebrow{color:var(--blue);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}h1{font-size:clamp(2rem,7vw,3.7rem);margin:10px 0}header p{max-width:620px;margin:0 auto;color:var(--muted);line-height:1.6}
-main{width:min(1050px,calc(100% - 28px));margin:0 auto 48px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 28px}.choice{min-height:112px;border:2px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#192b4b,#111c32);color:var(--text);font:inherit;font-size:clamp(1.1rem,4vw,1.5rem);font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;transition:.18s}.choice .big{font-size:2rem}.choice[aria-pressed=true]{border-color:var(--blue);background:linear-gradient(145deg,#214568,#142945);box-shadow:0 0 0 3px #64d8ff22}.choice.learning[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(145deg,#514324,#2c261b);box-shadow:0 0 0 3px #ffd16622}.choice:focus-visible,.open:focus-visible{outline:3px solid white;outline-offset:3px}
-.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 16px;flex-wrap:wrap}.toolbar h2{font-size:1.15rem;margin:0}.count{color:var(--muted);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:15px}.card{display:flex;flex-direction:column;min-height:210px;padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#172541,#10192d);box-shadow:0 12px 35px #0002}.emoji{font-size:2.25rem}.card h3{margin:12px 0 7px;font-size:1.13rem}.card p{margin:0 0 18px;color:var(--muted);line-height:1.5;flex:1}.open{display:inline-flex;justify-content:center;align-items:center;padding:12px 15px;border-radius:12px;background:var(--blue);color:#07111f;font-weight:850;text-decoration:none}.learning-card .open{background:var(--gold)}.message{color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}footer{text-align:center;color:#8192b0;padding:0 16px 28px;font-size:.85rem}
-@media(max-width:420px){.choice{flex-direction:column;gap:4px;min-height:104px}}
-
+:root{color-scheme:light;--cream:#fff9e9;--coral:#ff795f;--yellow:#ffd044;--teal:#2eb8b2;--green:#79bd4c;--ink:#263b36;--muted:#68766c;--white:#fffdf6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--cream);color:var(--ink);font-family:"Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif}
+button,a{font:inherit}
+.hero{width:min(920px,calc(100% - 28px));margin:18px auto 20px;min-height:190px;padding:24px 20px 22px;border-radius:34px;background:var(--coral);color:#fffdf4;text-align:center;position:relative;overflow:hidden;box-shadow:0 5px 0 #e96d55}
+.sun{font-size:clamp(3rem,9vw,4.5rem);line-height:1.1;display:block;margin-bottom:7px}
+.hero h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0;font-weight:900;letter-spacing:-.035em}
+.hero p{margin:10px 0 0;font-size:1rem;font-weight:700;color:#fff8e9}
+.paw{position:absolute;font-size:2.5rem;opacity:.42;bottom:22px}.paw.left{left:22px;transform:rotate(-22deg)}.paw.right{right:22px;transform:rotate(18deg)}
+main{width:min(920px,calc(100% - 28px));margin:0 auto 36px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 24px}
+.choice{border:0;border-radius:27px;min-height:145px;padding:18px 12px;background:var(--coral);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:clamp(1.15rem,4vw,1.5rem);font-weight:900;cursor:pointer;box-shadow:0 5px 0 #e96d55;transition:transform .16s,filter .16s}
+.choice.learning{background:var(--yellow);color:#3b3926;box-shadow:0 5px 0 #e9b92e}
+.choice .big{font-size:clamp(2.5rem,8vw,3.5rem);line-height:1}
+.choice[aria-pressed=true]{outline:4px solid var(--teal);outline-offset:3px;transform:translateY(-2px)}
+.choice:focus-visible,.open:focus-visible{outline:4px solid #246f6b;outline-offset:4px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 14px;flex-wrap:wrap}
+.toolbar h2{font-size:clamp(1.35rem,4vw,1.8rem);margin:0;font-weight:900}
+.count{background:#f4e9d0;border-radius:999px;padding:7px 12px;color:var(--muted);font-size:.88rem;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;min-height:220px;padding:18px 14px 15px;border:0;border-radius:27px;background:var(--teal);color:white;box-shadow:0 5px 0 #229d98}
+.card:nth-child(4n+2){background:var(--yellow);color:#373626;box-shadow:0 5px 0 #e9b92e}
+.card:nth-child(4n+3){background:var(--coral);color:white;box-shadow:0 5px 0 #e96d55}
+.card:nth-child(4n+4){background:#79bd4c;color:#fffdf4;box-shadow:0 5px 0 #62a53b}
+.emoji{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:var(--white);font-size:2.8rem;line-height:1;margin:0 auto 10px;flex-shrink:0}
+.card h3{font-size:clamp(1rem,3.4vw,1.25rem);line-height:1.15;margin:2px 0 7px;font-weight:900;overflow-wrap:anywhere}
+.card p{font-size:.9rem;line-height:1.4;margin:0 0 14px;flex:1;opacity:.92}
+.open{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:10px 12px;border-radius:18px;background:#fffdf5;color:#24544f;font-weight:900;text-decoration:none;box-shadow:0 2px 0 #00000012}
+.card:nth-child(4n+2) .open{color:#6c4d13}
+.message{grid-column:1/-1;background:#fffdf5;border:2px dashed #e6d9bd;border-radius:22px;padding:22px;text-align:center;color:var(--muted);font-weight:700}
+footer{text-align:center;color:#7d877a;padding:0 18px 28px;font-size:.88rem}
+@media(min-width:700px){.hero{margin-top:24px;min-height:215px;padding:30px}.choices{gap:18px}.choice{min-height:165px}.grid{gap:18px}.card{min-height:245px;padding:22px}.emoji{width:94px;height:94px;font-size:3.1rem}}
+@media(max-width:360px){.hero{border-radius:26px}.choices,.grid{gap:10px}.choice{min-height:126px;border-radius:22px}.card{padding:14px 10px;min-height:205px;border-radius:22px}.emoji{width:68px;height:68px;font-size:2.3rem}.card p{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0FXD7H5Z7D"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-0FXD7H5Z7D');</script>
 </head>
 <body>
-<header><div class="eyebrow">Welcome to your arcade</div><h1>Play and Learn</h1><p>Choose what you want to do today!</p></header>
+<header class="hero">
+<span class="sun" aria-hidden="true">☀️</span>
+<h1>Play and Learn</h1>
+<p>Choose your next fun adventure!</p>
+<span class="paw left" aria-hidden="true">🐾</span><span class="paw right" aria-hidden="true">🐾</span>
+</header>
 <main>
 <nav class="choices" aria-label="Choose a section">
-<button class="choice" id="gamesButton" type="button" aria-pressed="true"><span class="big">🎮</span><span>Games</span></button>
-<button class="choice learning" id="learningButton" type="button" aria-pressed="false"><span class="big">📚</span><span>Learning</span></button>
+<button class="choice" id="gamesButton" type="button" aria-pressed="true"><span class="big" aria-hidden="true">🎮</span><span>Games</span></button>
+<button class="choice learning" id="learningButton" type="button" aria-pressed="false"><span class="big" aria-hidden="true">📚</span><span>Learning</span></button>
 </nav>
-<div class="toolbar"><h2 id="sectionTitle">Your Games</h2><div id="count" class="count">Loading…</div></div>
+<div class="toolbar"><h2 id="sectionTitle">My Games</h2><div id="count" class="count">Loading…</div></div>
 <section id="library" class="grid" aria-live="polite"><div class="message">Loading your library…</div></section>
 </main>
-<footer>Your games and learning apps are kept in separate sections.</footer>
+<footer>Play • Learn • Grow</footer>
 <script>
 (async function(){
  const root=document.getElementById('library'),count=document.getElementById('count'),title=document.getElementById('sectionTitle');
  const gamesButton=document.getElementById('gamesButton'),learningButton=document.getElementById('learningButton');
- const learningSlugs=new Set(['abc-friends','arabic-friends','azkar','omars-english-quest','omars-science-quest','omars-math-quest','computer-development-academy']);
- const icons={'pyramid-jumper':'🏜️','elemental-fighters':'🛡️','desert-drift-rally':'🏎️','monkey-tree-swing':'🐒','bike-rush':'🚴','super-cat-hero-dash':'🐱','robot-rescue':'🤖','wonderworld-3d':'🐻','tesla-gt-race-3d':'🏁','brick-builder':'🧱','dolphin-adventure':'🐬','color-clash-3d':'🎨','skyline-velocity-x':'🏎️','abc-friends':'🔤','arabic-friends':'🔠','azkar':'🌙','omars-english-quest':'🦉','omars-science-quest':'🔬','omars-math-quest':'➗','learning-quran-kids':'🐢'};
- let allGames=[],allLearning=[],section='games';
+ const icons={'pyramid-jumper':'🏜️','elemental-fighters':'🥊','desert-drift-rally':'🏎️','monkey-tree-swing':'🐒','bike-rush':'🚴','super-cat-hero-dash':'🐱','robot-rescue':'🤖','wonderworld-3d':'🐻','tesla-gt-race-3d':'🏁','brick-builder':'🧱','dolphin-adventure':'🐬','color-clash-3d':'🎨','skyline-velocity-x':'🏎️','abc-friends':'🔤','arabic-friends':'🔠','azkar':'🌙','omars-english-quest':'🦉','omars-science-quest':'🔬','omars-math-quest':'➗','learning-quran-kids':'🐢'};
+ let allGames=[],allLearning=[];
  function showSection(next){
-  section=next;const learning=section==='learning';
+  const learning=next==='learning';
   gamesButton.setAttribute('aria-pressed',String(!learning));learningButton.setAttribute('aria-pressed',String(learning));
-  title.textContent=learning?'Your Learning Apps':'Your Games';
+  title.textContent=learning?'My Learning':'My Games';
   const items=learning?allLearning:allGames;
   count.textContent=items.length+(learning?' learning apps':' games');
   root.replaceChildren();
   if(!items.length){const empty=document.createElement('div');empty.className='message';empty.textContent=learning?'Your learning apps will appear here.':'Your games will appear here.';root.append(empty);return;}
   for(const item of items){
-   const card=document.createElement('article');card.className='card'+(learning?' learning-card':'');
-   const icon=document.createElement('div');icon.className='emoji';icon.setAttribute('aria-hidden','true');icon.textContent=icons[item.slug]|| (learning?'📚':'🎮');
+   const card=document.createElement('article');card.className='card';
+   const icon=document.createElement('div');icon.className='emoji';icon.setAttribute('aria-hidden','true');icon.textContent=icons[item.slug]||(learning?'📚':'🎮');
    const heading=document.createElement('h3');heading.textContent=item.title;
    const desc=document.createElement('p');desc.textContent=item.description||'';
-   const link=document.createElement('a');link.className='open';link.href=item.path;link.textContent=learning?'Open learning app →':'Play game →';link.setAttribute('aria-label',(learning?'Open ':'Play ')+item.title);
+   const link=document.createElement('a');link.className='open';link.href=item.path;link.textContent=learning?'Open learning app':'Play game';link.setAttribute('aria-label',(learning?'Open ':'Play ')+item.title);
    card.append(icon,heading,desc,link);root.append(card);
   }
  }
  gamesButton.addEventListener('click',()=>showSection('games'));
  learningButton.addEventListener('click',()=>showSection('learning'));
- try{const [gamesResponse,learningResponse]=await Promise.all([fetch('./games.json',{cache:'no-store'}),fetch('./learning.json',{cache:'no-store'})]);if(!gamesResponse.ok||!learningResponse.ok)throw new Error('Could not load the app catalogs');[allGames,allLearning]=await Promise.all([gamesResponse.json(),learningResponse.json()]);showSection('games');}
- catch(error){count.textContent='Library unavailable';root.innerHTML='<div class="message">Your library could not load. Please open the site through GitHub Pages or another web server.</div>';}
+ try{
+  const [gamesResponse,learningResponse]=await Promise.all([fetch('./games.json',{cache:'no-store'}),fetch('./learning.json',{cache:'no-store'})]);
+  if(!gamesResponse.ok||!learningResponse.ok)throw new Error('Could not load the app catalogs');
+  [allGames,allLearning]=await Promise.all([gamesResponse.json(),learningResponse.json()]);
+  if(!Array.isArray(allGames)||!Array.isArray(allLearning))throw new Error('Invalid app catalog');
+  showSection('games');
+ }catch(error){
+  count.textContent='Library unavailable';
+  root.replaceChildren();
+  const message=document.createElement('div');message.className='message';message.textContent='Your library could not load. Please open the site through GitHub Pages or another web server.';root.append(message);
+ }
 })();
 </script>
-
-
 </body>
 </html>
