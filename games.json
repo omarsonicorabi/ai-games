@@ -1,92 +1,17 @@
 [
-  {
-    "slug": "pyramid-jumper",
-    "title": "Pyramid Jumper",
-    "description": "Jump through ancient Egypt, customize your character, and collect coins.",
-    "path": "games/pyramid-jumper/"
-  },
-  {
-    "slug": "elemental-fighters",
-    "title": "Elemental Fighters",
-    "description": "Updated two-player fighting game with fixed keyboard controls.",
-    "path": "games/elemental-fighters/"
-  },
-  {
-    "slug": "desert-drift-rally",
-    "title": "City Speed Rally",
-    "description": "Race through a colorful city skyline, dodge traffic and rocks, collect coins, and use boost.",
-    "path": "games/desert-drift-rally/"
-  },
-  {
-    "slug": "monkey-tree-swing",
-    "title": "Monkey Tree Swing",
-    "description": "Choose from 14 monkeys, swing between jungle trees, collect coins and magic rings, and try not to fall!",
-    "path": "games/monkey-tree-swing/"
-  },
-  {
-    "slug": "bike-rush",
-    "title": "Bike Rush: Road Sprint",
-    "description": "Race across three lanes, dodge obstacles, collect coins, and unlock a five-second boost every 10 coins.",
-    "path": "games/bike-rush/"
-  },
-  {
-    "slug": "super-cat-hero-dash",
-    "title": "Super Cat Hero Dash",
-    "description": "Dash through the city, switch lanes, jump over roadblocks, slide under barriers, and collect coins.",
-    "path": "games/super-cat-hero-dash/"
-  },
-  {
-    "slug": "robot-rescue",
-    "title": "Robot Rescue",
-    "description": "Rescue three robots in each factory level, dodge hazards, collect gears, and reach the exit.",
-    "path": "robot-rescue.html"
-  },
-  {
-    "slug": "wonderworld-3d",
-    "title": "WonderWorld",
-    "description": "Updated bear adventure: explore the forest, collect crystals and rings, ride animals, build blocks and dig with the yellow digger.",
-    "path": "games/wonderworld-3d/"
-  },
-  {
-    "slug": "tesla-gt-race-3d",
-    "title": "Tesla GT Race 3D",
-    "description": "Race a Tesla-style GT car against five rivals on a 3D road course with hills, bends, braking and steering.",
-    "path": "games/tesla-gt-race-3d/"
-  },
-  {
-    "slug": "brick-builder",
-    "title": "Brick Builder",
-    "description": "Build colorful creations, choose brick colors, and try the house and castle starter builds.",
-    "path": "games/brick-builder/"
-  },
-  {
-    "slug": "dolphin-adventure",
-    "title": "Dolphin Adventure",
-    "description": "Swim through a bright ocean, collect shining pearls, and explore with simple touch controls.",
-    "path": "games/dolphin-adventure/"
-  },
-  {
-    "slug": "color-clash-3d",
-    "title": "Color Clash 3D",
-    "description": "Join the blue team in a colorful 3D territory race, paint the arena floor, and capture towers against red and yellow computer teams.",
-    "path": "games/color-clash-3d/"
-  },
-  {
-    "slug": "skyline-velocity-x",
-    "title": "Skyline Velocity X",
-    "description": "Play Skyline Velocity X, the 3D racing game.",
-    "path": "https://claude.ai/artifact/Qk7pzuaPSocGFqmef9a1qm"
-  },
-  {
-    "slug": "shadow-ninja-arena",
-    "title": "Shadow Ninja Arena",
-    "description": "Fight Dark Ronin in a shadow-style arena with movement, jumping, blocking, sword hits and special attacks.",
-    "path": "games/shadow-ninja-arena/"
-  },
-  {
-    "slug": "neon-snake-arena",
-    "title": "Neon Snake Arena",
-    "description": "Grow a colorful neon snake, collect glowing orbs, boost, and outlast rival snakes.",
-    "path": "games/neon-snake-arena/"
-  }
+  {"slug":"pyramid-jumper","title":"Pyramid Jumper","description":"Jump through ancient Egypt, customize your character, and collect coins.","path":"games/pyramid-jumper/"},
+  {"slug":"elemental-fighters","title":"Elemental Fighters","description":"Updated two-player fighting game with fixed keyboard controls.","path":"games/elemental-fighters/"},
+  {"slug":"desert-drift-rally","title":"City Speed Rally","description":"Race through a colorful city skyline, dodge traffic and rocks, collect coins, and use boost.","path":"games/desert-drift-rally/"},
+  {"slug":"monkey-tree-swing","title":"Monkey Tree Swing","description":"Choose from 14 monkeys, swing between jungle trees, collect coins and magic rings, and try not to fall!","path":"games/monkey-tree-swing/"},
+  {"slug":"bike-rush","title":"Bike Rush: Road Sprint","description":"Race across three lanes, dodge obstacles, collect coins, and unlock a five-second boost every 10 coins.","path":"games/bike-rush/"},
+  {"slug":"super-cat-hero-dash","title":"Super Cat Hero Dash","description":"Dash through the city, switch lanes, jump over roadblocks, slide under barriers, and collect coins.","path":"games/super-cat-hero-dash/"},
+  {"slug":"robot-rescue","title":"Robot Rescue","description":"Rescue three robots in each factory level, dodge hazards, collect gears, and reach the exit.","path":"games/robot-rescue/"},
+  {"slug":"wonderworld-3d","title":"WonderWorld","description":"Updated bear adventure: explore the forest, collect crystals and rings, ride animals, build blocks and dig with the yellow digger.","path":"games/wonderworld-3d/"},
+  {"slug":"tesla-gt-race-3d","title":"Tesla GT Race 3D","description":"Race a Tesla-style GT car against five rivals on a 3D road course with hills, bends, braking and steering.","path":"games/tesla-gt-race-3d/"},
+  {"slug":"brick-builder","title":"Brick Builder","description":"Build colorful creations, choose brick colors, and try the house and castle starter builds.","path":"games/brick-builder/"},
+  {"slug":"dolphin-adventure","title":"Dolphin Adventure","description":"Swim through a bright ocean, collect shining pearls, and explore with simple touch controls.","path":"games/dolphin-adventure/"},
+  {"slug":"color-clash-3d","title":"Color Clash 3D","description":"Join the blue team in a colorful 3D territory race, paint the arena floor, and capture towers against red and yellow computer teams.","path":"games/color-clash-3d/"},
+  {"slug":"skyline-velocity-x","title":"Skyline Velocity X","description":"Race through a futuristic 3D city, steer around traffic, and use nitro and flight controls.","path":"games/skyline-velocity-x/"},
+  {"slug":"shadow-ninja-arena","title":"Shadow Ninja Arena","description":"Fight Dark Ronin in a shadow-style arena with movement, jumping, blocking, sword hits and special attacks.","path":"games/shadow-ninja-arena/"},
+  {"slug":"neon-snake-arena","title":"Neon Snake Arena","description":"Grow a colorful neon snake, collect glowing orbs, boost, and outlast rival snakes.","path":"games/neon-snake-arena/"}
 ]
