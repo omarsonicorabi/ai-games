@@ -79,8 +79,8 @@ function listenRepeat(i){
 }
 function setVoiceStatus(i,msg){const el=document.getElementById("voiceStatus"+i);if(el)el.textContent=msg;}
 
-function increment(i){counts[mode][i]=Math.min((counts[mode][i]||0)+1,items()[i].n);render()}
+function increment(i){const before=counts[mode][i]||0;counts[mode][i]=Math.min(before+1,items()[i].n);render();if(before<items()[i].n&&counts[mode][i]===items()[i].n)window.orcaCelebrate?.()}
 function resetOne(i){counts[mode][i]=0;render()}
 function resetAll(){counts[mode]={};render()}
 render();
-</script></body></html>
+</script><script src="../../orca-reward.js?v=2"></script></body></html>
