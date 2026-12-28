@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const html=fs.readFileSync('apps/designing-ai/index.html','utf8');
+const js=fs.readFileSync('apps/designing-ai/app.js','utf8');
+const worker=fs.readFileSync('backend/designing-ai-worker/src/index.js','utf8');
+const css=fs.readFileSync('apps/designing-ai/styles.css','utf8');
+const requiredModes=['draw','3d','logo','character','architecture','game','product','editor','animation','poster'];
+for(const mode of requiredModes) assert(html.includes('data-mode="'+mode+'"'), 'Missing creative mode: '+mode);
+for(const id of ['promptForm','promptInput','imageUpload','generateButton','chatMessages','resultCanvas','downloadImage','saveImage','threeView','exportGlb','exportObj','animationStage']) assert(html.includes('id="'+id+'"'),'Missing UI element: '+id);
+for(const route of ["route==='chat'","route==='generate'","route==='edit'","route==='3d/create'","route.startsWith('3d/status/')"]) assert(worker.includes(route),'Missing backend route: '+route);
+assert(js.includes("currentImage&&messages.length>0"),'Follow-up edits must use the previous generated image as reference');
+assert(js.includes("new GLTFExporter()")&&js.includes("new OBJExporter()"),'3D export implementations must be present');
+assert(js.includes("OrbitControls"),'3D orbit controls must be present');
+assert(worker.includes('env.OPENAI_API_KEY')&&worker.includes('env.MESHY_API_KEY'),'Provider credentials must be server-side Worker secrets');
+assert(!js.includes('OPENAI_API_KEY')&&!js.includes('MESHY_API_KEY'),'Provider secrets must not appear in browser code');
+assert(css.includes('@media(max-width:720px)'),'Mobile responsive layout must be present');
+console.log('PASS: 10 modes, required UI, chat/image/edit/3D backend routes, previous-image editing, GLB/OBJ, orbit controls, secret isolation and mobile layout.');
