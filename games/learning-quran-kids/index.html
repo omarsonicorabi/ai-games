@@ -57,7 +57,7 @@ function choose(id){current=id;show('reader');document.getElementById('readtitle
 document.addEventListener('click',e=>{const b=e.target.closest('[data-surah]');if(b)choose(+b.dataset.surah)});
 document.getElementById('search').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#surahlist .surah').forEach((b,i)=>b.hidden=!(surahs[i][0].toLowerCase().includes(q)||surahs[i][1].includes(q)))};
 document.getElementById('audioselect').onchange=e=>{const id=+e.target.value;document.getElementById('audio').src='https://download.quranicaudio.com/qdc/siddiq_minshawi/murattal/'+id+'.mp3'};
-document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{if(b.dataset.correct==='1'){stars+=5;document.getElementById('feedback').textContent='Correct! You earned 5 stars. ⭐';document.getElementById('stars').textContent=stars}else document.getElementById('feedback').textContent='Try again. You can do it!'});
+document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{if(b.dataset.correct==='1'){window.orcaCelebrate?.();stars+=5;document.getElementById('feedback').textContent='Correct! You earned 5 stars. ⭐';document.getElementById('stars').textContent=stars}else document.getElementById('feedback').textContent='Try again. You can do it!'});
 document.querySelectorAll('.toggle').forEach(b=>b.onclick=()=>{b.textContent=b.textContent==='ON'?'OFF':'ON'});
 document.getElementById('firstBadge').textContent='Ready';fill();
-</script></body></html>
+</script><script src="../../orca-reward.js?v=2"></script></body></html>
