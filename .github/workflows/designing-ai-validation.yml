@@ -1,0 +1,24 @@
+name: DESIGNING AI validation
+on:
+  push:
+    branches: [designing-ai-build]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/designing-ai/**'
+      - 'backend/designing-ai-worker/**'
+      - 'tests/designing-ai-smoke.mjs'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check frontend JavaScript syntax
+        run: node --input-type=module --check < apps/designing-ai/app.js
+      - name: Check Worker JavaScript syntax
+        run: node --input-type=module --check < backend/designing-ai-worker/src/index.js
+      - name: Run DESIGNING AI smoke checks
+        run: node tests/designing-ai-smoke.mjs
