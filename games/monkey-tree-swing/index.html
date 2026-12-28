@@ -95,7 +95,7 @@ bindHold('left','left');bindHold('right','right');document.getElementById('jump'
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','Spacebar'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;if(e.key==='ArrowRight'||e.key==='d')keys.right=true;if(e.code==='Space'&&!e.repeat)jump();if((e.key==='Enter')&&!playing)reset();});
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;if(e.key==='ArrowRight'||e.key==='d')keys.right=false;});
 document.getElementById('monkeysBtn').onclick=()=>{const box=document.getElementById('monkeyChoices');const open=box.style.display==='grid';box.style.display=open?'none':'grid';message.classList.toggle('picking',!open);document.getElementById('monkeysBtn').textContent=open?'🐒 MONKEYS (14)':'🐒 CHOOSE YOUR MONKEY';};
-buildMonkeyPicker();startBtn.onclick=reset;resize();makeWorld();monkey={x:trees[0].x+20,y:trees[0].y-35,vx:0,vy:0,r:17,rope:-1,angle:0,angularV:0,climbing:true};draw();
+buildMonkeyPicker();startBtn.onclick=reset;makeWorld();resize();monkey={x:trees[0].x+20,y:trees[0].y-35,vx:0,vy:0,r:17,rope:-1,angle:0,angularV:0,climbing:true};draw();
 })();
 </script>
 </body>
