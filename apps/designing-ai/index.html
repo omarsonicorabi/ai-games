@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d1d">
+<title>DESIGNING AI — Creative Studio</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="./"><span class="brand-mark">✳</span><span>DESIGNING <b>AI</b><small>CREATIVE STUDIO</small></span></a>
+<button class="new-project" id="newProject">＋ New project</button>
+<div class="side-label">WORKSPACE</div>
+<nav class="mode-nav" id="modeNav">
+<button class="mode active" data-mode="draw">✦ <span>AI Draw</span></button>
+<button class="mode" data-mode="3d">◈ <span>AI 3D Studio</span></button>
+<button class="mode" data-mode="logo">⬡ <span>AI Logo Maker</span></button>
+<button class="mode" data-mode="character">♟ <span>AI Character Creator</span></button>
+<button class="mode" data-mode="architecture">⌂ <span>AI Architecture</span></button>
+<button class="mode" data-mode="game">▣ <span>AI Game Designer</span></button>
+<button class="mode" data-mode="product">◇ <span>AI Product Designer</span></button>
+<button class="mode" data-mode="editor">✎ <span>AI Photo Editor</span></button>
+<button class="mode" data-mode="animation">▶ <span>AI Animation Studio</span></button>
+<button class="mode" data-mode="poster">▤ <span>AI Poster Designer</span></button>
+</nav>
+<div class="side-label projects-label">YOUR PROJECTS</div>
+<div id="projectList" class="project-list"><p class="muted small">Your saved creations appear here.</p></div>
+<div class="sidebar-bottom"><button id="themeToggle" class="quiet-button">☼ <span>Toggle theme</span></button><span class="version">Studio preview · v1</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><button id="menuToggle" class="icon-button mobile-only" aria-label="Open menu">☰</button><div><span class="eyebrow">YOUR CREATIVE WORKSPACE</span><h1 id="modeTitle">AI Draw</h1></div><div class="top-actions"><span class="status"><i></i> AI services connect through your secure backend</span><button id="clearChat" class="quiet-button">＋ New session</button></div></header>
+<section class="workspace" id="drawWorkspace">
+<div class="conversation-column">
+<div class="welcome" id="welcome"><div class="welcome-orb">✳</div><h2>Imagine it. <span>We'll create it.</span></h2><p>Describe what you want to make. DESIGNING AI can generate real artwork and refine it with your next instruction.</p><div class="suggestions"><button data-prompt="A futuristic electric flying car above a beautiful glowing 3D city at sunset, cinematic realistic concept art">🚘 Futuristic flying car</button><button data-prompt="A friendly little dragon character in a magical colorful forest, polished 3D animation style">🐉 Fantasy character</button><button data-prompt="A modern eco-friendly house surrounded by a lush garden, architectural visualization">🏡 Dream architecture</button></div></div>
+<div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+<div class="composer-wrap"><div class="attachment-preview" id="attachmentPreview" hidden></div><form id="promptForm" class="composer"><label class="upload-button" title="Upload image">＋<input type="file" id="imageUpload" accept="image/png,image/jpeg,image/webp" hidden></label><textarea id="promptInput" rows="1" placeholder="Describe what you want to create…" aria-label="Describe your creation"></textarea><button class="generate-button" id="generateButton" type="submit"><span>✦</span> Generate</button></form><div class="composer-foot"><span id="modeHint">Real image generation · Follow-up edits · Save your work</span><span>Enter to send · Shift + Enter for a new line</span></div></div>
+</div>
+<aside class="result-panel"><div class="panel-head"><div><span class="eyebrow">CANVAS</span><h3>Creation preview</h3></div><button class="quiet-button" id="galleryToggle">Gallery <span id="galleryCount">0</span></button></div><div id="resultCanvas" class="result-canvas"><div class="empty-canvas"><div class="empty-icon">✧</div><b>Your next creation lives here</b><span>Generated images and edited versions will appear in this canvas.</span></div></div><div class="result-actions" id="resultActions" hidden><button id="downloadImage" class="action-button primary">↓ Download</button><button id="saveImage" class="action-button">♡ Save</button><button id="useAsReference" class="action-button">↗ Use as reference</button></div><div class="gallery" id="gallery" hidden><div class="gallery-head"><b>Saved creations</b><button id="closeGallery" class="quiet-button">Close</button></div><div id="galleryItems" class="gallery-items"></div></div></aside>
+</section>
+<section class="workspace three-workspace" id="threeWorkspace" hidden>
+<div class="three-toolbar"><div class="tool-group"><button data-add="box">＋ Box</button><button data-add="sphere">＋ Sphere</button><button data-add="cylinder">＋ Cylinder</button></div><div class="tool-group"><button data-transform="translate">Move</button><button data-transform="rotate">Rotate</button><button data-transform="scale">Scale</button></div><div class="tool-group"><button id="exportGlb">Export GLB</button><button id="exportObj">Export OBJ</button></div></div>
+<div class="three-layout"><div class="three-view" id="threeView"><div class="three-empty-note" id="threeNote">Add an object or describe a model in the prompt below. Drag to orbit · Scroll to zoom.</div></div><aside class="inspector"><h3>Scene inspector</h3><label>Selected object<select id="objectSelect"><option value="">No object selected</option></select></label><label>Object name<input id="objectName" placeholder="Object name"></label><div class="inspector-grid"><label>Position X<input id="posX" type="number" step=".1" value="0"></label><label>Position Y<input id="posY" type="number" step=".1" value="0"></label><label>Position Z<input id="posZ" type="number" step=".1" value="0"></label><label>Scale<input id="objectScale" type="number" min=".1" step=".1" value="1"></label></div><label>Material color<input id="objectColor" type="color" value="#7c70ff"></label><button id="deleteObject" class="action-button danger">Delete selected object</button><p class="muted small">Create and edit simple 3D scenes here, or request a generated 3D model using the prompt box.</p></aside></div>
+<div class="three-prompt"><textarea id="threePrompt" rows="2" placeholder="Describe a 3D model to generate, e.g. a friendly robot with rounded panels…"></textarea><button id="generate3d" class="generate-button">✦ Generate 3D model</button><span id="threeStatus" class="muted small"></span></div>
+</section>
+<section class="workspace animation-workspace" id="animationWorkspace" hidden><div class="animation-card"><div class="animation-stage" id="animationStage"><div class="animated-shape" id="animatedShape">✦</div><span class="stage-caption">Animation preview</span></div><div class="animation-controls"><button id="playAnimation" class="action-button primary">▶ Play animation</button><button id="pauseAnimation" class="action-button">Ⅱ Pause</button><label>Motion<select id="animationMotion"><option value="float">Float</option><option value="spin">Spin</option><option value="bounce">Bounce</option><option value="pulse">Pulse</option></select></label><label>Speed<input id="animationSpeed" type="range" min=".5" max="2.5" step=".1" value="1"></label></div><p class="muted small">Preview a motion treatment for your scene. For generated video or character animation, connect a supported video/animation provider in a future backend extension.</p></div></section>
+</main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
