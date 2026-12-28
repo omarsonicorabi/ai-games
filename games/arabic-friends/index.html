@@ -34,10 +34,10 @@ const data=[
 ['و','🌹','وردة','الوردة زهرة جميلة وذات رائحة طيبة.','واو'],
 ['ي','✋','يد','اليد تساعدنا على الإمساك بالأشياء والكتابة.','ياء']
 ];
-let current=0;const grid=document.getElementById('grid'),home=document.getElementById('home'),detail=document.getElementById('detail');
+let current=0;const visitedLetters=new Set();const grid=document.getElementById('grid'),home=document.getElementById('home'),detail=document.getElementById('detail');
 data.forEach((d,i)=>{const b=document.createElement('button');b.className='tile';b.style.setProperty('--c',['#ff7180','#48a9dc','#9b78dc','#f2a33c','#48b99a'][i%5]);b.innerHTML='<span class="letter">'+d[0]+'</span><span class="emoji">'+d[1]+'</span>';b.setAttribute('aria-label','تعلّم حرف '+d[0]);b.onclick=()=>openLetter(i);grid.appendChild(b)});
-function openLetter(i){current=(i+data.length)%data.length;const d=data[current];document.getElementById('bigletter').textContent=d[0];document.getElementById('bigemoji').textContent=d[1];document.getElementById('title').textContent=d[0]+' مثل '+d[2]+'!';document.getElementById('explain').textContent=d[3];document.getElementById('sound').textContent='اسم الحرف هو: '+d[4]+' ('+d[0]+')';home.classList.add('hidden');detail.classList.add('show');window.scrollTo(0,0)}
+function openLetter(i){current=(i+data.length)%data.length;const d=data[current];visitedLetters.add(current);if(visitedLetters.size===data.length)window.orcaCelebrate?.();document.getElementById('bigletter').textContent=d[0];document.getElementById('bigemoji').textContent=d[1];document.getElementById('title').textContent=d[0]+' مثل '+d[2]+'!';document.getElementById('explain').textContent=d[3];document.getElementById('sound').textContent='اسم الحرف هو: '+d[4]+' ('+d[0]+')';home.classList.add('hidden');detail.classList.add('show');window.scrollTo(0,0)}
 function goHome(){detail.classList.remove('show');home.classList.remove('hidden');window.scrollTo(0,0)}
 function speak(){const d=data[current];if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('حرف '+d[4]+'. '+d[0]+' مثل '+d[2]+'. '+d[3]);u.lang='ar-EG';u.rate=.82;u.pitch=1.08;speechSynthesis.speak(u)}
 document.getElementById('back').onclick=goHome;document.getElementById('hear').onclick=speak;document.getElementById('next').onclick=()=>{openLetter(current+1);speak()};
-</script></body></html>
+</script><script src="../../orca-reward.js?v=2"></script></body></html>
