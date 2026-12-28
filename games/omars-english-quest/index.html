@@ -93,4 +93,4 @@ function leaveLesson(){show('learnhome');$('lessonBtn').onclick=lessonAction}
 function stats(){$('xp').textContent=xp;$('lives').textContent=lives;try{localStorage.setItem('englishQuestSave',JSON.stringify({xp,lives,gems,stars,done}))}catch(e){}}
 function sayWord(){let w=$('sayword').textContent;if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(w))}else alert('Speech is not supported on this browser.')}
 init();
-</script><script src="../../orca-reward.js?v=1"></script></body></html>
+</script><script src="../../orca-reward.js?v=2"></script></body></html>
