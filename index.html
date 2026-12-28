@@ -39,7 +39,18 @@ footer{color:white}#count{color:#754100}#status{color:white}
 <header><img src="./logo.svg?v=5" alt="Orca Learning logo"><h1>Orca Learning</h1><p>Explore • Learn • Grow</p></header>
 <main><div class="bar"><h2>Learning library</h2><span id="count"></span></div><input id="search" placeholder="Search learning apps…" aria-label="Search learning apps"><section id="library" class="grid"></section><p class="small" id="status" role="status"></p></main>
 <footer>Orca Learning</footer>
-<dialog id="reward"><div class="scene"><svg class="whale" viewBox="0 0 200 80"><path fill="#527c96" d="M3 38 Q45 0 115 23 Q148 34 170 27 L195 5 Q194 33 178 40 Q195 48 195 67 L167 50 Q100 84 40 62 Q10 55 3 38Z"/><path fill="#a7c4d0" d="M4 40 Q75 68 142 48 Q85 87 25 58Z"/></svg><div class="wave"></div><img class="orca" src="./logo.svg?v=5" alt=""></div><h2 id="rewardText">Great answer!</h2><button id="closeReward">Continue</button></dialog>
+<dialog id="reward"><div class="reward-scene"><div class="reward-stars" aria-hidden="true">✨ ⭐ ✨</div><img class="reward-orca" src="./logo.svg?v=5" alt="Orca"><div class="reward-splash" aria-hidden="true">🌊</div></div><h2 id="rewardText">Good job!</h2><button id="closeReward">Continue</button></dialog>
+<style>
+#reward{background:linear-gradient(#e2faff,#fff);border:4px solid #69d9ff;box-shadow:0 12px 45px #003b6677}
+.reward-scene{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#b7f1ff 0%,#e4faff 65%,#55c7ee 66%,#007bbd 100%);height:220px;display:grid;place-items:center}
+.reward-orca{width:150px;height:150px;object-fit:contain;animation:rewardBounce 1.1s ease-in-out 2;z-index:1}
+.reward-stars{position:absolute;top:8px;left:0;right:0;font-size:27px;letter-spacing:12px;animation:rewardTwinkle .8s ease-in-out infinite alternate}
+.reward-splash{position:absolute;bottom:-8px;left:0;right:0;font-size:45px;line-height:1;z-index:2}
+#rewardText{color:#075a8d;font-size:2rem;margin:12px 0}
+@keyframes rewardBounce{0%,100%{transform:translateY(12px) rotate(-4deg)}50%{transform:translateY(-20px) rotate(4deg)}}
+@keyframes rewardTwinkle{from{opacity:.65}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.reward-orca,.reward-stars{animation:none}}
+</style>
 <script>
 const icons={'abc-friends':'🔤','arabic-friends':'📖','azkar':'🌙','omars-english-quest':'🦉','omars-science-quest':'🔬','omars-math-quest':'➗','computer-development-academy':'💻','ultimate-learning-academy':'🎓','learning-quran-kids':'📗','world-map-explorer':'🌍'};
 const root=document.querySelector('#library'),status=document.querySelector('#status');let apps=[];
@@ -47,6 +58,6 @@ function render(){const q=document.querySelector('#search').value.toLowerCase();
 document.querySelector('#search').addEventListener('input',render);
 fetch('./learning.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(x=>{apps=x;render()}).catch(()=>{status.textContent='Could not load the learning library. Please refresh.'});
 const dialog=document.querySelector('#reward');let timer;window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='orca-correct')return;showReward()});
-function showReward(){if(dialog.open)return;document.querySelector('#rewardText').textContent='Great answer!';dialog.showModal();timer=setTimeout(()=>{document.querySelector('#rewardText').textContent='Good job!';},3000)}
+function showReward(){if(dialog.open)return;document.querySelector('#rewardText').textContent='Good job!';dialog.showModal();timer=setTimeout(()=>{document.querySelector('#rewardText').textContent='Good job!';},3000)}
 document.querySelector('#closeReward').onclick=()=>dialog.close();dialog.addEventListener('close',()=>clearTimeout(timer));
 </script></body></html>
