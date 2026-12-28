@@ -66,12 +66,6 @@
     "path": "games/color-clash-3d/"
   },
   {
-    "slug": "skyline-velocity-x",
-    "title": "Skyline Velocity X",
-    "description": "Race through a futuristic 3D city, steer around traffic, and use nitro and flight controls.",
-    "path": "games/skyline-velocity-x/"
-  },
-  {
     "slug": "neon-snake-arena",
     "title": "Neon Snake Arena",
     "description": "Grow a colorful neon snake, collect glowing orbs, boost, and outlast rival snakes.",
