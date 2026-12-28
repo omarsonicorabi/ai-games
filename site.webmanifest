@@ -1,6 +1,6 @@
 {
   "name": "Play and Learn",
-  "short_name": "Play and Learn",
+  "short_name": "Play & Learn",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -8,10 +8,10 @@
   "theme_color": "#fff8e8",
   "icons": [
     {
-      "src": "./logo.svg?v=3",
+      "src": "./app-icon.svg?v=1",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
