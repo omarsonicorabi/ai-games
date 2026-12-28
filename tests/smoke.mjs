@@ -43,7 +43,7 @@ const failures = [];
 try {
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  page.on('pageerror', error => failures.push(error.message));
+  page.on('pageerror', error => failures.push(page.url() + ' :: ' + error.message));
   const home = await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
   assert.equal(home.status(), 200, 'Home page must load');
   await page.waitForFunction(() => document.querySelector('#count')?.textContent.includes('games'), null, { timeout: 10000 });
