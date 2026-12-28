@@ -7,14 +7,14 @@ import { chromium } from 'playwright';
 
 const root = process.cwd();
 const readJson = name => JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
-const games = readJson('games.json');
+const games = [];
 const learning = readJson('learning.json');
 const manifest = readJson('site.webmanifest');
-assert(Array.isArray(games) && games.length, 'games.json must contain games');
+
 assert(Array.isArray(learning) && learning.length, 'learning.json must contain learning apps');
 assert(manifest.icons?.some(icon => fs.existsSync(path.join(root, icon.src.split('?')[0].replace(/^\.\//, '')))), 'Manifest icon must exist');
 
-for (const [kind, items] of [['game', games], ['learning app', learning]]) {
+for (const [kind, items] of [['learning app', learning]]) {
   const seen = new Set();
   for (const item of items) {
     assert(item.slug && item.title && item.path, `Every ${kind} needs slug, title and path`);
@@ -46,11 +46,9 @@ try {
   page.on('pageerror', error => failures.push(page.url() + ' :: ' + error.message));
   const home = await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
   assert.equal(home.status(), 200, 'Home page must load');
-  await page.waitForFunction(() => document.querySelector('#count')?.textContent.includes('games'), null, { timeout: 10000 });
-  assert.equal(await page.locator('#library .card').count(), games.length, 'Home page must render every game');
-  await page.locator('#learningButton').click();
+  await page.waitForFunction(() => document.querySelector('#count')?.textContent.includes('apps'), null, { timeout: 10000 });
   assert.equal(await page.locator('#library .card').count(), learning.length, 'Home page must render every learning app');
-  await page.locator('#gamesButton').click();
+  assert.equal(await page.getByText('My Games', {exact:true}).count(), 0);
 
   const entries = [...games, ...learning];
   for (const item of entries) {
@@ -60,14 +58,8 @@ try {
     await page.waitForTimeout(350);
   }
 
-  await page.goto('http://127.0.0.1:4173/games/bowling-stars/', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: /START MATCH/i }).click();
-  assert.equal(await page.locator('#modal').evaluate(el => getComputedStyle(el).display), 'none', 'Bowling start button must dismiss the start screen');
-  const bowling = fs.readFileSync(path.join(root, 'games/bowling-stars/index.html'), 'utf8');
-  assert(bowling.includes("turn='CPU';busy=false;aim=0;resetPins();setBall()"), 'Bowling CPU turn must reset its own rack');
-
   assert.equal(failures.length, 0, `Browser JavaScript errors: ${failures.join(' | ')}`);
-  console.log(`PASS: homepage, ${games.length} games, ${learning.length} learning apps, manifest icon and Bowling start/turn checks.`);
+  console.log(`PASS: homepage, ${learning.length} learning apps and manifest icon.`);
 } finally {
   if (browser) await browser.close();
   await new Promise(resolve => server.close(resolve));
