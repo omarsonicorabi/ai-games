@@ -1,6 +1,6 @@
 {
-  "name": "Play and Learn",
-  "short_name": "Play & Learn",
+  "name": "Orca Learning",
+  "short_name": "Orca Learning",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -8,7 +8,7 @@
   "theme_color": "#fff8e8",
   "icons": [
     {
-      "src": "./logo.svg?v=4",
+      "src": "./logo.svg?v=6",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
