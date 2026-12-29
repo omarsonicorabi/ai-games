@@ -29,4 +29,5 @@ $('del').onclick=async()=>{if(!current()||!confirm('Delete this recording?'))ret
 $('prev').onclick=()=>go(idx-1);$('next').onclick=$('skip').onclick=()=>go(idx+1);$('resume').onclick=()=>{let i=list.findIndex(x=>!done.has(x.id));go(i<0?0:i)};$('show').onclick=()=>{$('libpanel').hidden=!$('libpanel').hidden;library()};$('filter').oninput=library;
 $('add').onclick=async()=>{for(let t of $('extra').value.split('\n'))S.add(t,$('language').value,'Manual');$('extra').value='';await refresh();msg('Sounds added.')};
 await refresh();
+let songIndex=list.findIndex(x=>x.text==='ABC Alphabet Song');if(songIndex>=0){go(songIndex);msg('ABC Alphabet Song: 20 seconds. Press Start Recording.');}
 })();
