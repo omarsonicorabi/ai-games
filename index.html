@@ -35,7 +35,7 @@ main{max-width:1250px;padding:12px 16px 32px}
 footer{color:white}#count{color:#754100}#status{color:white}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.symbol{height:80px;font-size:3rem}.card h3{font-size:.95rem}.card p{font-size:.75rem}}
-</style></head><body>
+</style><script src="./orca-sound-studio/bridge.js"></script></head><body>
 <header><img src="./logo.svg?v=5" alt="Orca Learning logo"><h1>Orca Learning</h1><p>Explore • Learn • Grow</p></header>
 <main><div class="bar"><h2>Learning library</h2><span id="count"></span></div><input id="search" placeholder="Search learning apps…" aria-label="Search learning apps"><section id="library" class="grid"></section><p class="small" id="status" role="status"></p></main>
 <footer>Orca Learning</footer>
@@ -58,6 +58,6 @@ function render(){const q=document.querySelector('#search').value.toLowerCase();
 document.querySelector('#search').addEventListener('input',render);
 fetch('./learning.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(x=>{apps=x;render()}).catch(()=>{status.textContent='Could not load the learning library. Please refresh.'});
 const dialog=document.querySelector('#reward');let timer;window.addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='orca-correct')return;showReward()});
-function showReward(){if(dialog.open)return;document.querySelector('#rewardText').textContent='Good job!';dialog.showModal();timer=setTimeout(()=>{document.querySelector('#rewardText').textContent='Good job!';},3000)}
+function showReward(){if(dialog.open)return;document.querySelector('#rewardText').textContent='Good job!';dialog.showModal();if(window.OrcaStudio){const S=window.OrcaStudio;S.read(S.key('Good job!','en')).then(b=>{if(b&&dialog.open){const url=URL.createObjectURL(b),a=new Audio(url);a.onended=()=>URL.revokeObjectURL(url);a.play().catch(()=>URL.revokeObjectURL(url));}}).catch(()=>{});}timer=setTimeout(()=>{document.querySelector('#rewardText').textContent='Good job!';},3000)}
 document.querySelector('#closeReward').onclick=()=>dialog.close();dialog.addEventListener('close',()=>clearTimeout(timer));
 </script></body></html>

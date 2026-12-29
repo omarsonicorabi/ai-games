@@ -20,6 +20,6 @@ d.innerHTML=`<style>
 @media(prefers-reduced-motion:reduce){#orca-reward-v2 .mascot2,#orca-reward-v2 .star2{animation:none}}
 </style><div class="scene2"><div class="rainbow"></div><span class="star2" style="left:5%;top:28%">⭐</span><span class="star2" style="right:5%;top:40%">⭐</span><img class="mascot2" alt="Smiling baby orca" src="${new URL('/ai-games/orca-mascot-reward.svg',location.origin).href}"><div class="wave2"></div></div><h2>Good job!</h2><p>Great learning! ⭐</p><button type="button">Continue</button>`;
 document.body.append(d);d.querySelector('button').onclick=()=>d.close();}
-if(!d.open)d.showModal();
+if(!d.open){d.showModal();if(window.OrcaStudio){const S=window.OrcaStudio;S.read(S.key('Good job!','en')).then(b=>{if(b&&d.open){const url=URL.createObjectURL(b),a=new Audio(url);a.onended=()=>URL.revokeObjectURL(url);a.play().catch(()=>URL.revokeObjectURL(url));}}).catch(()=>{});}}
 };
 })();
